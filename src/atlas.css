@@ -1,0 +1,13 @@
+.atlas{display:grid;grid-template-columns:1.28fr 1fr;gap:24px}
+.atlas svg{width:100%;height:175px;background:radial-gradient(ellipse at center,#153148,#050e1d);border:1px solid #28435a;font:14px Consolas,monospace}
+.atlas svg g[transform]{cursor:pointer}
+.atlas .prices,.atlas .locations button{display:grid;width:100%;grid-template-columns:2fr repeat(3,1fr);text-align:right;padding:6px 10px;letter-spacing:.5px}
+.atlas .prices span:first-child{text-align:left}
+.atlas .locations button{grid-template-columns:1fr auto;text-align:left}
+.atlas .locations span,.atlas div.prices{color:#8ce5dc}
+.atlas .locations{max-height:300px;overflow:auto}
+.atlas .course{color:#ffcf90;line-height:1.6}
+.atlas .course button{display:block;margin-top:8px}
+@media(max-width:740px){.atlas{grid-template-columns:1fr}}
+
+.atlas svg g[transform]:hover{fill:#fff}

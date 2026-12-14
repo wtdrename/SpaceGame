@@ -1,0 +1,35 @@
+#bridge{width:min(540px,94vw);max-height:91dvh;background:linear-gradient(130deg,#0d2539f7,#050e20f7);color:#eafaff;padding:28px;border:1px solid #6bb5c580;letter-spacing:.55px;box-shadow:0 12px 64px #010817ab;scrollbar-width:thin}
+#bridge.wide{width:min(990px,94vw);padding:18px 24px}
+#bridge::backdrop{background:#01091666;backdrop-filter:blur(3px)}
+#bridge h2{font:600 30px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;margin:16px 0 24px}
+#bridge h3{margin:14px 0 10px;color:#a6eee6;font:600 14px Arial;letter-spacing:1px;text-transform:uppercase}
+#bridge p,.hint{color:#aac9d8;white-space:pre-line;line-height:1.75;letter-spacing:.2px}
+#bridge .hint{color:#ffcb88}
+#bridge .hint:not(:empty){margin-top:14px}
+.bridge-head,.save{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#88ede3}
+.bridge-head{text-transform:uppercase;letter-spacing:2px}
+#bridge .pane>button,#bridge .modules button{display:block;width:100%;margin:7px 0;text-align:left;padding:13px}
+#bridge button.primary{background:#89eee1;color:#041424;font-weight:bold}
+#bridge button.primary:hover{background:#bcfff2}
+#bridge button:focus-visible{outline:2px solid #ffca88;outline-offset:1px}
+#bridge .save{padding:10px 0;border-top:1px solid #6892ae55;color:#cee4ef}
+#bridge .save span{white-space:pre-line;line-height:1.7;margin-right:auto}
+#bridge .save button,#back{padding:7px}
+#route,#notice{position:absolute;color:#8ce5dc;font-size:11px;top:64px;left:4%;pointer-events:none}
+#fuel{color:#cee4ef;margin-left:12px}
+#notice{left:50%;top:19%;max-width:45%;transform:translateX(-50%);background:#041526ed;color:#ffd599;padding:10px;text-align:center;z-index:2;line-height:1.6}
+#notice[hidden],#contacts button[hidden],#bridge button[hidden]{display:none}
+header{padding-top:18px}
+header .actions button{font-size:11px;padding:10px;letter-spacing:.4px}
+.drives{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.drives #dock{margin:0}
+.drives #warp,.drives #freeWarp{font-size:11px;letter-spacing:.7px;padding:11px}
+.drives #warp{color:#8ce5dc}
+button:disabled{opacity:.52;cursor:default}
+#contacts button{padding:6px 5px}
+#overview{max-height:calc(100dvh - 190px)}
+#contacts{max-height:max(98px,calc(100dvh - 380px));overflow-y:auto;scrollbar-width:thin}
+@media(max-width:900px){#reset,#tools{display:none}header strong{font-size:13px;letter-spacing:1px}#switch,header .actions button{font-size:10px;letter-spacing:0;padding:7px}#route{top:55px}#overview,#market{top:74px}.drives{gap:4px}.drives button,.drives #warp,.drives #freeWarp{font-size:10px;padding:8px;letter-spacing:0}}
+
+#bridge.wide h2{margin:8px 0 0;font-size:24px}
+#bridge.wide .bridge-head{float:right}

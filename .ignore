@@ -1,0 +1,7 @@
+# Keep broad searches focused on editable sources.
+node_modules/
+dist/
+.playwright/
+coverage/
+.vite/
+*.log

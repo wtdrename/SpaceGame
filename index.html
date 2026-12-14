@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Driftline · Frontier</title><link rel="stylesheet" href="/src/style.css"></head>
+<body>
+<canvas id="view" aria-label="Flight simulator"></canvas>
+<header><strong><svg viewBox="0 0 42 36" width="36" fill="#77f3e2"><path d="M0 33 19 2h7L7 33zm12 0L28 7l4 7-12 19zm13 0 9-15 8 15z"/></svg>DRIFTLINE</strong>
+<button id="switch" title="Switch control mode (M)">M · TACTICAL</button>
+<div class="actions"><button id="atlas">G · MAP</button> <button id="hangar">H · SHIP</button> <button id="menu">ESC · MENU</button> <button id="tools">F2 · DEV</button> <button id="reset">↻ RESET</button></div></header>
+<div id="route"><span id="systemName"></span><span id="fuel"></span></div>
+<div id="notice" role="status" hidden></div>
+<div id="markers"></div>
+<div id="target"><i></i><label><span id="name">KESTREL</span><br><span id="range"></span></label></div>
+<div id="aim">·</div>
+<aside id="market" hidden>
+  <div id="balance"></div>
+  <div id="cargo"></div>
+  <div id="stock"></div>
+  <button id="trade"></button>
+  <button id="sellOre" hidden>Sell 1 ore</button>
+  <div id="reason"></div>
+</aside>
+<aside id="overview" hidden>
+  <div class="caption">LOCAL CONTACTS</div>
+  <div id="contacts"></div>
+  <div id="activity"></div>
+  <div class="caption">CLEARANCE <select id="clearance" aria-label="Clearance">
+    <option value="50">50 m</option><option value="120" selected>120 m</option><option value="250">250 m</option>
+  </select></div>
+  <div id="orders">
+    <button>Approach</button><button>Orbit</button><button>Keep range</button><button>Stop</button>
+  </div>
+</aside>
+<footer>
+<section>VELOCITY · <span id="setSpeed">SET 0</span><div><b id="speed">0</b> m/s</div><div class="track"><div id="bar"></div></div></section>
+<div class="center"><div class="drives"><button id="warp">J · WARP</button><button id="dock">F &nbsp; AUTO DOCK</button><button id="freeWarp">K · FREE WARP</button></div><small id="manualHelp">MOUSE STEER · W/S THROTTLE · A/D STRAFE · Q/E ROLL<br>SHIFT BOOST · X REVERSE · SPACE BRAKE</small><small hidden id="tacticalHelp">RIGHT DRAG · LOOK &nbsp; WHEEL · ZOOM<br>CLICK · SELECT &nbsp; SPACE · STOP</small></div>
+<section class="right">FLIGHT MODE<div id="mode">MANUAL</div><small>● SYSTEMS ONLINE</small></section>
+</footer>
+<script type="module" src="/src/main.ts"></script></body></html>
