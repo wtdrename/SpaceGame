@@ -18,8 +18,9 @@ Usa Node.js com suporte nativo a TypeScript nos testes (ambiente testado em Node
 | K | Warp livre segundo a orientação atual da nave. Espaço ou K cancela |
 | B | Guardar a posição atual no mapa local, até 12 por sistema |
 | H | Combustível, assistência remota e módulos |
-| Mover o rato sem clicar | Virar continuamente para o cursor. Centrar na mira para seguir em frente |
-| T / clique esquerdo | Em voo manual, selecionar o contacto indicado junto à mira ou clicar diretamente no contacto |
+| Mover o rato sem clicar | Virar a nave em voo manual com o cursor oculto |
+| T / clique esquerdo | Selecionar o contacto indicado junto à mira |
+| Ctrl | Manter premido para mostrar o cursor e clicar em Local Contacts, num contacto em voo ou nos botões sem virar a nave |
 | Q / E | Rodar para a esquerda ou direita sobre o eixo longitudinal. Largar para manter o ângulo |
 | Setas | Virar ou alterar a inclinação vertical |
 | W / S ou roda do rato | Regular a velocidade de cruzeiro entre 0 e 75 m/s |

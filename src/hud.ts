@@ -128,7 +128,7 @@ export function createHud(scene:Scene,world:World,nav:Navigation,issue:(order:Or
     viewport.width=innerWidth
     viewport.height=innerHeight
     document.body.classList.toggle('tactical',tactical)
-    el('overview').hidden=el('tacticalHelp').hidden=!tactical
+    el('tacticalOrders').hidden=el('tacticalHelp').hidden=!tactical
     el('aim').hidden=el('manualHelp').hidden=tactical
     const candidate=contactAt()
     const hint=el('candidate')
@@ -145,7 +145,6 @@ export function createHud(scene:Scene,world:World,nav:Navigation,issue:(order:Or
       row.disabled=warp.active
       marker.disabled=warp.active
       project(entity,marker,hidden||!tactical||selected||entity===system.signature&&!world.discovered)
-      if(!tactical)continue
       row.setAttribute('aria-pressed',String(selected))
       range.textContent=meters(V.Distance(entity.position,position))
     }

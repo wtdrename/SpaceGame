@@ -14,6 +14,15 @@ body{margin:0;background:#030916;color:#e5f6ff;font:12px Consolas,monospace;lett
 #overview .caption{color:#8ce5dc;font-size:10px;display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
 #contacts button{display:flex;width:100%;justify-content:space-between;border:0;border-bottom:1px solid #b1dbf320;padding:9px 5px;text-align:left;letter-spacing:.3px;gap:4px}
 #contacts span{color:#b0c9d5;white-space:nowrap}
+body.tactical #pointerHint{display:none}
+body:not(.tactical) #overview{background:#051225bb}
+body:not(.tactical) #contacts button{padding-block:6px}
+body.freeCursor #overview{border-color:#77f3e2}
+body.freeCursor #pointerHint{color:#ffcf90}
+body:not(.tactical,.freeCursor) #view{cursor:none!important}
+body.freeCursor #view{cursor:default}
+body:not(.tactical,.freeCursor) :is(header,footer,#overview),
+body:not(.tactical,.freeCursor) :is(header,footer,#overview) *{pointer-events:none}
 #overview button[aria-pressed=true]{color:#ffcf90;background:#71452580;box-shadow:inset 2px 0 #f8bc6f}
 #activity{font-size:11px;letter-spacing:.4px;padding:12px 4px;line-height:1.5;color:#bcd8e9}
 #orders{display:grid;grid-template-columns:1fr 1fr;gap:4px}
