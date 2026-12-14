@@ -5,6 +5,46 @@ import {World} from '../src/world/world.ts'
 import {canDetect} from '../src/world/sensors.ts'
 import {resolveCollisions} from '../src/world/collisions.ts'
 
+test('only the aperture signals a gate contact, from either side and with hull clearance',()=>{
+  const w=new World()
+  const gate=w.system.gates[0]
+  const normal=gate.position.negate().normalize()
+  const side=V.Cross(normal,V.Up()).normalize()
+  const ship=w.player
+  function place(depth:number,radius:number,speed:number){
+    ship.position.copyFrom(gate.position).addInPlace(normal.scale(depth)).addInPlace(side.scale(radius))
+    ship.velocity.copyFrom(normal).scaleInPlace(speed)
+    return resolveCollisions([ship],[gate],ship)
+  }
+  assert.equal(place(20,0,-80),undefined)
+  assert.equal(place(3,0,0),undefined)
+  assert.equal(place(3,0,80),undefined)
+  assert.equal(place(3,34,-80),gate)
+  assert.equal(place(-3,0,80),gate)
+  assert.equal(place(13,48,-80),undefined)
+  assert.ok(ship.velocity.length()<1e-6)
+  assert.ok(Math.abs(V.Dot(ship.position.subtract(gate.position),normal)-14)<1e-6)
+})
+
+test('manual flight reaches an untargeted portal and still requires the fare',()=>{
+  const w=new World()
+  const gate=w.system.gates[0]
+  w.select(gate)
+  assert.equal(w.startWarp(),'')
+  for(let i=0;i<50;i++)assert.equal(w.update(.1),undefined)
+  w.select(w.entities[0])
+  w.player.credits=0
+  const boost=new Set(['ShiftLeft'])
+  let contact
+  for(let i=0;i<30&&!contact;i++)contact=w.update(.1,boost)
+  assert.equal(contact,gate)
+  assert.equal(w.player.flight.speed,0)
+  assert.equal(w.update(.1),undefined)
+  w.select(gate)
+  assert.match(w.jump(),/Insufficient/)
+  assert.equal(w.system.id,'solara')
+})
+
 test('sensors measure 3D range and retain known sites when a contact is lost',()=>{
   const w=new World()
   const npc=w.traffic[0]

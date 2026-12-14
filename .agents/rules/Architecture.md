@@ -10,7 +10,7 @@ O cliente Web usa Babylon.js, TypeScript e Vite. As fichas 02 a 06 descrevem o p
 | Entrada, comandos e movimento | `input.ts`, `navigation.ts`, `flight.ts`, `curve.ts` |
 | Simulação e transações | `world/world.ts`, `world/system.ts`, `world/vessel.ts`, `world/market.ts`, `world/equipment.ts` |
 | Viagens e deteção | `world/galaxy.ts`, `world/warp.ts`, `world/collisions.ts`, `world/sensors.ts`, `landmarks.ts` |
-| Travessia dos portais | `bridge.ts` coordena o salto, `gateTransit.ts` anima nave, câmara e rastos e `gateSurface.ts` desenha a energia |
+| Travessia dos portais | `world/collisions.ts` deteta a entrada em voo, `bridge.ts` coordena o salto, `gateTransit.ts` anima nave, câmara e rastos e `gateSurface.ts` desenha a energia |
 | Carreiras e painéis | `career.ts`, `bridge.ts`, `atlas.ts`, `outfitting.ts` |
 | Cena e apresentação | `camera.ts`, `models.ts`, `sky.ts`, `world/render.ts`, `hud.ts`, `style.css` |
 | Ferramentas F2 | `dev/tools.ts`, `dev/tools.css`, `dev/designer.ts`, `dev/assets.ts`, `dev/system.ts` |

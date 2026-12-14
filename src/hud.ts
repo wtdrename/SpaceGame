@@ -53,15 +53,43 @@ export function createHud(scene:Scene,world:World,nav:Navigation,issue:(order:Or
   let surveyed=false
   const identity=Matrix.Identity()
   const viewport=new Viewport(0,0,innerWidth,innerHeight)
-  function project(entity:Entity,element:HTMLElement,hidden:boolean){
-    if(hidden){element.hidden=true;return}
+  function onScreen(entity:Entity){
     const p=V.Project(entity.position,identity,scene.getTransformMatrix(),viewport)
-    element.hidden=p.z<0||p.z>1||p.x<0||p.x>innerWidth||p.y<0||p.y>innerHeight
+    if(p.z>=0&&p.z<=1&&p.x>=0&&p.x<=innerWidth&&p.y>=0&&p.y<=innerHeight)return p
+  }
+  function project(entity:Entity,element:HTMLElement,hidden:boolean){
+    const p=hidden?undefined:onScreen(entity)
+    element.hidden=!p
+    if(!p)return
     element.style.left=p.x+'px'
     element.style.top=p.y+'px'
   }
 
-  return (flight:Flight)=>{
+  function contactAt(x=innerWidth/2,y=innerHeight/2,tolerance=innerHeight*.06){
+    const camera=scene.activeCamera
+    if(!camera||nav.tactical||world.warp.active||player.flight.docked||player.flight.approaching)return
+    const focalLength=innerHeight*camera.getProjectionMatrix().m[5]/2
+    let best:Entity|undefined
+    let closest=Infinity
+    for(const entity of world.entities){
+      if(!world.visible(entity))continue
+      const p=onScreen(entity)
+      if(!p)continue
+      const miss=Math.hypot(p.x-x,p.y-y)
+      const radius=entity.radius*focalLength/V.Distance(camera.position,entity.position)
+      if(miss>Math.max(tolerance,radius)||miss>=closest)continue
+      best=entity
+      closest=miss
+    }
+    return best
+  }
+
+  function selectAt(x?:number,y?:number){
+    const contact=contactAt(x,y,x===undefined?undefined:16)
+    if(contact)world.select(contact)
+  }
+
+  function updateHud(flight:Flight){
     const {position,approaching,docked,speed,braking,boost}=flight
     const {target,tactical,order}=nav
     const {market,entities,warp,system}=world
@@ -102,6 +130,13 @@ export function createHud(scene:Scene,world:World,nav:Navigation,issue:(order:Or
     document.body.classList.toggle('tactical',tactical)
     el('overview').hidden=el('tacticalHelp').hidden=!tactical
     el('aim').hidden=el('manualHelp').hidden=tactical
+    const candidate=contactAt()
+    const hint=el('candidate')
+    hint.hidden=!candidate||candidate===target
+    if(candidate&&!hint.hidden){
+      project(candidate,hint,false)
+      hint.textContent='T · '+candidate.name.toUpperCase()
+    }
     el('switch').textContent=tactical?'M · MANUAL':'M · TACTICAL'
     for(const {entity,row,range,marker} of rows){
       const selected=entity===target
@@ -129,6 +164,10 @@ export function createHud(scene:Scene,world:World,nav:Navigation,issue:(order:Or
     el('mode').classList.toggle('boost',boost)
     el('systemName').textContent=system.name.toUpperCase()
     el('fuel').textContent='FUEL '+player.fuel.toFixed(1)+'  /  '+player.credits+' CR'
+    const nearby=!tactical&&!warp.active&&system.gates.find(g=>V.DistanceSquared(position,g.position)<250**2)
+    const gateHelp=el('gateHelp')
+    gateHelp.hidden=!nearby
+    if(nearby)gateHelp.textContent=nearby.name.toUpperCase()+' · FLY THROUGH TO JUMP · '+gateFee+' CR'
     const jump=target.kind==='gate'&&V.Distance(position,target.position)<=target.radius+25
     el('warp').textContent=warp.active?'J · CANCEL':jump?'J · JUMP '+gateFee+' CR':player.fuel<=0?'J · RESERVE':'J · WARP'
     for(const id of ['warp','freeWarp','atlas','dock','switch']){
@@ -137,4 +176,5 @@ export function createHud(scene:Scene,world:World,nav:Navigation,issue:(order:Or
     }
     el('dock').textContent=approaching?'F · CANCEL':docked?'F · UNDOCK':tactical?'F · DOCK AT '+system.station.toUpperCase():'F · AUTO DOCK'
   }
+  return {updateHud,selectAt}
 }

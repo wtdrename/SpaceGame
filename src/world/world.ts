@@ -158,7 +158,7 @@ export class World {
     this.active.length=0
     local.advanceTraffic(player.position,tick,this.active)
     if(!warp.active)this.active.push(player)
-    resolveCollisions(this.active,this.entities)
+    const contact=resolveCollisions(this.active,this.entities,player)
     for(const ship of this.active)if(ship!==player)local.trade(ship,tick)
 
     if(!this.discovered&&canDetect(player,this.system.signature)){
@@ -178,13 +178,19 @@ export class World {
     }
     if(!this.mining)player.miningSeconds=0
     player.activity=warp.active?'Warp':this.mining?'Mining':flight.docked?'Docked':flight.approaching?'Docking':nav.tactical?nav.order:'Manual'
+    if(!travelling&&!nav.tactical)return contact
   }
 
   update(dt:number,keys:ReadonlySet<string>=noKeys){
     this.remainder+=Math.max(0,Math.min(dt,.1))
     while(this.remainder+1e-10>=tick){
-      this.advance(keys)
+      const contact=this.advance(keys)
       this.remainder=Math.max(0,this.remainder-tick)
+      if(contact){
+        this.remainder=0
+        this.player.flight.stop()
+        return contact
+      }
     }
   }
 

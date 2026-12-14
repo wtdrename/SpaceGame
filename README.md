@@ -19,6 +19,7 @@ Usa Node.js com suporte nativo a TypeScript nos testes (ambiente testado em Node
 | B | Guardar a posição atual no mapa local, até 12 por sistema |
 | H | Combustível, assistência remota e módulos |
 | Mover o rato sem clicar | Virar continuamente para o cursor. Centrar na mira para seguir em frente |
+| T / clique esquerdo | Em voo manual, selecionar o contacto indicado junto à mira ou clicar diretamente no contacto |
 | Q / E | Rodar para a esquerda ou direita sobre o eixo longitudinal. Largar para manter o ângulo |
 | Setas | Virar ou alterar a inclinação vertical |
 | W / S ou roda do rato | Regular a velocidade de cruzeiro entre 0 e 75 m/s |
@@ -46,7 +47,9 @@ Para começares pela mineração, prime M, seleciona **Shale Belt** e escolhe **
 
 ## Explorar e regressar
 
-Começa em **New game**. Prime G e escolhe **Helios** no gráfico ou na tabela. Seleciona **Target Helios Gate**, prime J e espera que o botão mude para **Jump**. Prime J outra vez para pagar 10 CR e atravessar. Para regressar, seleciona **Solara Gate** no mapa local. A lista de preços mostra compra e venda de metal por lote e o preço do combustível por unidade.
+Começa em **New game**. Prime G e escolhe **Helios** no gráfico ou na tabela. Seleciona **Target Helios Gate**, prime J e espera que o botão mude para **Jump**. Em voo manual, acelera pelo centro da gate para saltar automaticamente por 10 CR. Basta tocar na superfície de energia com a nave, mesmo com outro alvo selecionado. Também podes premir J junto do portal selecionado para fazer a aproximação automática pelo mesmo preço.
+
+Para regressar, seleciona **Solara Gate** no mapa local. A lista de preços mostra compra e venda de metal por lote e o preço do combustível por unidade.
 
 Seleciona **Unknown signal** e viaja com J. Ao entrar no alcance dos sensores, a jazida fica registada. Extrai minério em dois segundos no modo tático. Usa G para voltar à estação ou a uma posição guardada com B. O warp para um contacto móvel usa a posição no momento da partida.
 

@@ -7,6 +7,7 @@ type Controls={
   station:()=>Navigation["target"]
   warping:()=>boolean
   blocked:()=>boolean
+  selectAt:(x?:number,y?:number)=>void
   tools:()=>void
   reset:()=>void
   resize:()=>void
@@ -24,7 +25,6 @@ export function bindInput(view:HTMLCanvasElement,api:Controls){
     nav.tactical=!nav.tactical
     nav.order='stop'
     if(!nav.tactical){
-      nav.select(api.station())
       flight.setThrottle(Math.max(0,flight.speed))
     }
   }
@@ -55,6 +55,7 @@ export function bindInput(view:HTMLCanvasElement,api:Controls){
       if(e.code==='Space')nav.order='stop'
       return
     }
+    if(e.code==='KeyT')return api.selectAt()
     keys.add(e.code)
     if(e.code==='Digit0')api.flight().setThrottle(0)
     if(e.code==='Digit1')api.flight().setThrottle(cruise)
@@ -73,7 +74,11 @@ export function bindInput(view:HTMLCanvasElement,api:Controls){
     const gain=(radius-deadZone)/(radius*range)
     api.flight().steer(x*gain,y*gain)
   }
-  view.onpointermove=view.onpointerdown=pointAt
+  view.onpointermove=pointAt
+  view.onpointerdown=e=>{
+    pointAt(e)
+    if(e.button===0&&!api.blocked()&&!api.warping()&&!nav.tactical)api.selectAt(e.clientX,e.clientY)
+  }
   view.onwheel=e=>{
     if(api.warping()||e.ctrlKey||nav.tactical||api.blocked())return
     e.preventDefault()

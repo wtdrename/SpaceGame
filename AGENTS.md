@@ -4,8 +4,9 @@ Jogo Web de exploração, pilotagem e comércio espacial. Comunica em português
 
 1. Ao retomar o projeto, lê o [resumo da sessão](HANDOFF.md). Para alterar código, lê o [índice de arquitetura](.agents/rules/Architecture.md) e só as fichas relevantes. Antes de portar código, consulta a [auditoria](.agents/plans/reuse-audit.md). O RPG World é uma referência de leitura.
 2. Verifica as alterações locais e preserva o trabalho em curso. A raiz é a pasta de package.json. Usa TypeScript, Babylon.js e Vite. Mantém package-lock.json sincronizado.
-3. Para ajustes simples de controlos ou apresentação, o autor prefere testar no browser. Atualiza o build se estiver a usar o preview. Para mudanças estruturais, física, economia ou persistência, valida com `npm test` e `npm run build`. Para integração de cena ou controlos, acrescenta `npm run test:browser` após o build. Requer Edge. Em PowerShell podes usar `npm.cmd`. Em documentação, verifica referências e coerência.
+3. O autor testa o jogo. Só executa testes automáticos ou manuais se o autor pedir explicitamente. Quando o preview estiver em uso, atualiza o build com `npm run build` após alterações ao jogo. Em PowerShell podes usar `npm.cmd`. Em documentação, verifica referências e coerência.
 4. Regista padrões novos no índice e na ficha correspondente. Atualiza [HANDOFF.md](HANDOFF.md) e o [roadmap](.agents/plans/roadmap.md) ao fechar um marco. Distingue decisões, propostas e implementação. Identifica os testes executados e as limitações.
+5. Aguarda que o autor confirme que está tudo bem antes de fazer commit e push. Assim que confirmar, revê as alterações, faz commit apenas do trabalho aprovado e envia-o para o GitHub sem pedir nova confirmação. Verifica se o commit chegou ao repositório remoto.
 
 ## Preferências do autor
 

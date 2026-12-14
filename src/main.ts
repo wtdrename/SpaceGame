@@ -33,7 +33,7 @@ const {ship,jets}=models(scene,station.position)
 const camera=createCamera(scene,view,ship,jets)
 const syncWorld=createWorldRenderer(scene,world)
 const syncLandmarks=createLandmarks(scene,world)
-const updateHud=createHud(scene,world,nav,order=>nav.command(order,player.position))
+const {updateHud,selectAt}=createHud(scene,world,nav,order=>nav.command(order,player.position))
 let paused=false
 
 function reset(){
@@ -49,7 +49,7 @@ const tools=createTools({scene,world,ship,entities:()=>[player,...world.entities
 })
 const controls=bindInput(view,{flight:()=>player.flight,nav,blocked:()=>tools.open||bridge.open,
   station:()=>world.entities[0],warping:()=>world.warp.active,
-  tools:tools.toggle,reset,resize:()=>engine.resize()})
+  tools:tools.toggle,reset,selectAt,resize:()=>engine.resize()})
 
 const transit=createGateTransit(scene,ship,camera.camera)
 const bridge=createBridge(world,tools,()=>controls.clear(),()=>camera.reset(player.flight.orientation),transit)
@@ -57,8 +57,8 @@ const bridge=createBridge(world,tools,()=>controls.clear(),()=>camera.reset(play
 engine.runRenderLoop(()=>{
   const dt=Math.min(.1,engine.getDeltaTime()/1000)
   if(tools.open||bridge.open)controls.clear()
-  if(!paused&&!bridge.open)world.update(dt,controls.keys)
-  bridge.update(paused?0:dt)
+  const contact=!paused&&!bridge.open?world.update(dt,controls.keys):undefined
+  bridge.update(paused?0:dt,contact)
   syncWorld()
   syncLandmarks(dt,transit.pulse)
   if(!bridge.travelling)camera.update(player.flight,dt,nav.tactical)

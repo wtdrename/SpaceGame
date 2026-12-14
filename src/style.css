@@ -22,6 +22,7 @@ body{margin:0;background:#030916;color:#e5f6ff;font:12px Consolas,monospace;lett
 #markers button{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border:0;padding:0;background:none;color:#91fff1;font-size:18px;text-shadow:0 0 4px #000}
 #markers button:hover{outline:1px solid}
 #target label{background:#020a19ad;padding:2px 5px}
+#candidate{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 24px));padding:4px 7px;background:#020a19bd;color:#91fff1;font-size:11px;white-space:nowrap;border-bottom:1px solid #77f3e2}
 body.tactical #mode{color:#ffcf90}
 @media(max-width:760px){header button{font-size:10px;letter-spacing:0;padding:7px}header strong{letter-spacing:1px;gap:4px}#tools{display:none}#overview{right:1%;width:min(220px,48vw);top:65px;max-height:calc(100dvh - 165px);padding:6px}#contacts button{font-size:10px}}
 canvas{display:block;width:100vw;height:100dvh;touch-action:none;outline:none;cursor:crosshair}

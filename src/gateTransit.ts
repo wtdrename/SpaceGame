@@ -78,7 +78,8 @@ export function createGateTransit(scene:Scene,ship:TransformNode,camera:FreeCame
         const u=Math.min(1,Math.abs(t)/(entering?approachTime:exitTime))
         const p=2*u-u*u
         if(!entering)return gate.position.add(offset.scale(p))
-        return gate.position.add(offset.scale(p*p)).addInPlace(axis.scale(82*p*(1-p)))
+        const lead=Math.min(82,Math.max(V.Dot(offset,axis),offset.length()-35))
+        return gate.position.add(offset.scale(p*p)).addInPlace(axis.scale(lead*p*(1-p)))
       }
       const age=Math.min(.56,entering?time+approachTime:time)
       const points=Array.from({length:segments+1},(_,i)=>point(time-age*i/segments))

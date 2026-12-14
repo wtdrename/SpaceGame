@@ -1,4 +1,4 @@
-import {World,gateFee} from './world/world.ts'
+import {World,gateFee,type Entity} from './world/world.ts'
 import {Careers,factory,type Slot,type Paint} from './career.ts'
 import {renderAtlas} from './atlas.ts'
 import {renderOutfitting} from './outfitting.ts'
@@ -144,22 +144,25 @@ export function createBridge(world:World,tools:Tools,clear:()=>void,resetCamera:
     dialog.scrollTop=0
   }
 
-  function travel(free=false){
+  function travel(free=false,contact?:Entity){
     clear()
     const {player,warp}=world
+    if(contact)world.select(contact)
     const gate=player.nav.target
     if(!free&&!warp.active&&gate.kind==='gate'&&player.position.subtract(gate.position).length()<=gate.radius+25){
       const route=world.jumpRoute()
       if(typeof route==='string')return inform(route)
-      let time=-approachTime
+      // Manual flight already covered the approach. Cut straight to the exit.
+      let time=contact?0:-approachTime
+      let crossed=false
       dialog.className='transit'
       dialog.innerHTML='<span id="bridgeTitle"></span>'
       dialog.firstElementChild!.textContent=world.system.name+'  →  '+route.destination.spec.name
       dialog.showModal()
       animate=dt=>{
-        const entering=time<0
         time+=dt
-        if(entering&&time>=0){
+        if(!crossed&&time>=0){
+          crossed=true
           const error=world.jump()
           if(error){inform(error);time=exitTime}
           else{
@@ -215,7 +218,8 @@ export function createBridge(world:World,tools:Tools,clear:()=>void,resetCamera:
   return {
     get open(){return dialog.open},
     get travelling(){return !!animate},
-    update(dt:number){
+    update(dt:number,contact?:Entity){
+      if(contact&&!tools.open&&!dialog.open)travel(false,contact)
       if(animate)return animate(dt)
       if(world.notice){inform(world.notice);world.notice=''}
       if(performance.now()>until)notice.hidden=true
