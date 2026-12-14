@@ -93,7 +93,7 @@ export class World {
 
   select(target:Entity){
     if(this.warp.active)return
-    if(target instanceof Vessel&&!this.visible(target))return
+    if(target instanceof Vessel&&!this.traffic.includes(target))return
     if(this.player.nav.target!==target){
       this.mining=false
       this.player.miningSeconds=0
@@ -164,11 +164,6 @@ export class World {
     if(!this.discovered&&canDetect(player,this.system.signature)){
       local.discovered=true
       this.notice='Survey complete · '+this.system.signature.name+' · Rich ore'
-    }
-    if(nav.target instanceof Vessel&&!this.visible(nav.target)&&!warp.active){
-      nav.select(local.station)
-      nav.order='stop'
-      this.notice='Contact lost'
     }
     if(this.mining){
       const site=nav.target

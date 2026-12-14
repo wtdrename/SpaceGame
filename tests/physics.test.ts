@@ -45,7 +45,7 @@ test('manual flight reaches an untargeted portal and still requires the fare',()
   assert.equal(w.system.id,'solara')
 })
 
-test('sensors measure 3D range and retain known sites when a contact is lost',()=>{
+test('sensor range limits detection but preserves local targeting and orders',()=>{
   const w=new World()
   const npc=w.traffic[0]
   npc.position.set(0,300,0)
@@ -57,7 +57,12 @@ test('sensors measure 3D range and retain known sites when a contact is lost',()
   npc.position.y=305
   w.update(.01)
   assert.equal(w.visible(npc),false)
-  assert.equal(w.player.nav.order,'stop')
+  assert.equal(w.player.nav.target,npc)
+  assert.equal(w.player.nav.order,'approach')
+  w.select(w.system.gates[0])
+  assert.equal(w.player.nav.target,w.system.gates[0])
+  w.select(npc)
+  assert.equal(w.player.nav.target,npc)
   assert.ok(w.visible(w.system.gates[0]))
 })
 

@@ -1,3 +1,4 @@
+import {createOverview} from './overview.ts'
 import {Vector3 as V,Matrix} from '@babylonjs/core/Maths/math.vector'
 import {Viewport} from '@babylonjs/core/Maths/math.viewport'
 import type {Scene} from '@babylonjs/core/scene'
@@ -30,23 +31,18 @@ export function createHud(scene:Scene,world:World,nav:Navigation,issue:(order:Or
   buttons.forEach((button,i)=>button.onclick=()=>issue(orders[i]))
   const clearance=el('clearance') as HTMLSelectElement
   clearance.onchange=()=>{nav.range=Number(clearance.value);clearance.blur()}
+  const overview=createOverview(world)
   let contacts:Entity[]=[]
   function makeRows(entities:Entity[]){
-    el('contacts').replaceChildren()
     el('markers').replaceChildren()
     return entities.map(entity=>{
-      const row=document.createElement('button')
-      const range=document.createElement('span')
-      row.textContent=entity===world.system.signature&&!world.discovered?'Unknown signal':entity.name
-      row.append(range)
-      el('contacts').append(row)
       const marker=document.createElement('button')
       marker.textContent=entity.kind==='gate'?'◎':entity.kind==='field'||entity.kind==='signature'?'△':entity.kind==='station'||entity.kind==='refinery'?'◇':'⌃'
-      marker.title=row.firstChild!.textContent!
+      marker.title=entity===world.system.signature&&!world.discovered?'Unknown signal':entity.name
       marker.setAttribute('aria-label','Select '+marker.title)
       el('markers').append(marker)
-      marker.onclick=row.onclick=()=>world.select(entity)
-      return {entity,row,range,marker}
+      marker.onclick=()=>world.select(entity)
+      return {entity,marker}
     })
   }
   let rows:ReturnType<typeof makeRows>=[]
@@ -138,15 +134,12 @@ export function createHud(scene:Scene,world:World,nav:Navigation,issue:(order:Or
       hint.textContent='T · '+candidate.name.toUpperCase()
     }
     el('switch').textContent=tactical?'M · MANUAL':'M · TACTICAL'
-    for(const {entity,row,range,marker} of rows){
+    overview()
+    for(const {entity,marker} of rows){
       const selected=entity===target
       const hidden=!world.visible(entity)&&entity!==system.signature
-      row.hidden=hidden
-      row.disabled=warp.active
       marker.disabled=warp.active
       project(entity,marker,hidden||!tactical||selected||entity===system.signature&&!world.discovered)
-      row.setAttribute('aria-pressed',String(selected))
-      range.textContent=meters(V.Distance(entity.position,position))
     }
     buttons.forEach((button,i)=>{
       button.disabled=warp.active||docked||approaching

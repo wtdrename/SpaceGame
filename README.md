@@ -21,6 +21,7 @@ Usa Node.js com suporte nativo a TypeScript nos testes (ambiente testado em Node
 | Mover o rato sem clicar | Virar a nave em voo manual com o cursor oculto |
 | T / clique esquerdo | Selecionar o contacto indicado junto à mira |
 | Ctrl | Manter premido para mostrar o cursor e clicar em Local Contacts, num contacto em voo ou nos botões sem virar a nave |
+| Name / Type / Distance | Ordenar todos os contactos do sistema atual por nome, tipo ou distância. Volta a clicar para inverter a ordem. A lista começa pelo mais próximo. |
 | Q / E | Rodar para a esquerda ou direita sobre o eixo longitudinal. Largar para manter o ângulo |
 | Setas | Virar ou alterar a inclinação vertical |
 | W / S ou roda do rato | Regular a velocidade de cruzeiro entre 0 e 75 m/s |

@@ -1,0 +1,24 @@
+#overview{
+  --ov-grid:minmax(0,1fr) 49px 65px;
+  --ov-muted:#9ab4c8
+}
+#overview .ov-columns button:first-child{grid-column:1}
+.ov-columns,
+#contacts button:not([hidden]){
+  display:grid;grid-template-columns:var(--ov-grid);align-items:center;
+  gap:4px;padding-inline:4px
+}
+#contacts .ov-name{color:inherit;white-space:normal;overflow-wrap:anywhere}
+#contacts .ov-type{font-size:10px;color:var(--ov-muted)}
+#contacts .ov-range{text-align:right;font:11px Consolas,monospace;letter-spacing:0}
+
+.ov-columns{background:#061322b8;border-bottom:1px solid #203a50}
+#overview .ov-columns button{
+  border:none;background:transparent;color:var(--ov-muted);
+  text-align:left;padding:6px 0;font:10px Consolas,monospace;letter-spacing:.55px;text-transform:uppercase
+}
+#overview .ov-columns button:hover{background:#1b3d56;color:white}
+#overview .ov-columns button:last-child{text-align:right}
+#overview .ov-columns button:not([data-sort=""]){color:#94dbff}
+.ov-columns [data-sort=ascending]:after{content:' ▴'}
+.ov-columns [data-sort=descending]:after{content:' ▾'}
